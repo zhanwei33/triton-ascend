@@ -28,8 +28,9 @@ Exports: ``alloc`` (on-chip buffer),
 ``fill`` (scalar fill of a contiguous UB buffer),
 ``vbs32``, ``merge_sort`` and ``sort_pairs`` (UB pair sorting),
 explicit DMA routes, ``view`` (GM view), ``scope`` (core-mode scopes:
-``tla.scope.simd()`` / ``tla.scope.cube()``),
-``simd`` (vector-register ops), ``where`` (eager scalar/SIMD select),
+``tla.scope.simd()`` / ``tla.scope.simt()`` / ``tla.scope.cube()``),
+``simd`` (vector-register ops), ``simt`` (UB Buffer pointer conversion),
+``where`` (eager scalar/SIMD select),
 ``annotate_multi_buffer``, and scalar dtypes.
 
 Scalar types share Triton's dtype protocol, so ``tla.float32`` can be passed
@@ -74,6 +75,7 @@ from triton.language.core import constexpr, program_id, range, static_assert, st
 from ._decorator import experimental
 from .core import AddressSpace, buffer, buffer_type, vector, vector_type
 from .scope import pipeline, scope
+from . import simt
 from .alloc import alloc
 from .fill import fill
 from .sort import vbs32, merge_sort, sort_pairs
@@ -237,7 +239,7 @@ __all__ = [
     "infinity",
     "clamp",
 
-    # core-mode scopes (scope.simd / scope.cube)
+    # core and vector-function scopes
     "scope",
     "pipeline",
 
@@ -253,8 +255,9 @@ __all__ = [
     "annotate_multi_buffer",
     "assume",
 
-    # simd ops
+    # vector-function operations
     "simd",
+    "simt",
 
     # cube ops
     "cube",
